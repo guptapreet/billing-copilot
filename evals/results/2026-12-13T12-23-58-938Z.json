@@ -1,0 +1,701 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "ranAt": "2026-12-13T12:23:58.938Z",
+    "cases": 30,
+    "toolSelection": "100%",
+    "argumentAccuracy": "97%",
+    "answerAccuracy": "100%",
+    "fullPass": "29/30 (97%)",
+    "medianLatencyMs": 1778,
+    "p95LatencyMs": 3125,
+    "avgTokensPerQuestion": 3562,
+    "byCategory": {
+      "failed payments": "8/8",
+      "subscriptions": "7/8",
+      "revenue": "9/9",
+      "multi-tool": "3/3",
+      "refusal": "2/2"
+    }
+  },
+  "results": [
+    {
+      "id": 1,
+      "category": "failed payments",
+      "question": "Who failed payment twice or more this month?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "minFailures": 2,
+            "to": "2026-12-13",
+            "from": "2026-12-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "No customers failed payment twice or more this month (from 2026-12-01 to 2026-12-13).",
+      "latencyMs": 1633,
+      "tokens": 3359
+    },
+    {
+      "id": 2,
+      "category": "failed payments",
+      "question": "Which customers had failed UPI payments in November?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "method": "upi",
+            "from": "2026-11-01",
+            "to": "2026-11-30"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Two customers had failed UPI payments in November 2026:\n\n* **Kabir Iyer** (kabir.iyer.31@example.com) — ₹6,500.00 (3 failed attempts, last on 2026-11-19, code: `upi_timeout`)\n* **Pooja Verma** (pooja.verma.38@example.com) — ₹1,499.00 (2 failed attempts, last on 2026-11-04, code: `upi_mandate_revoked`)",
+      "latencyMs": 1376,
+      "tokens": 3626
+    },
+    {
+      "id": 3,
+      "category": "failed payments",
+      "question": "List customers with card payment failures last month.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "method": "card",
+            "to": "2026-11-30",
+            "from": "2026-11-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There were 2 card payment failures last month (November 2026):\n\n- **Nikhil Khan** (nikhil.khan.74@example.com): ₹2,499.00 on 2026-11-21 (Failure code: `expired_card`, Attempts: 1)\n- **Vihaan Bose** (vihaan.bose.59@example.com): ₹2,499.00 on 2026-11-12 (Failure code: `insufficient_funds`, Attempts: 1)",
+      "latencyMs": 1793,
+      "tokens": 3615
+    },
+    {
+      "id": 4,
+      "category": "failed payments",
+      "question": "Any failed payments this month?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "minFailures": 1,
+            "to": "2026-12-13",
+            "from": "2026-12-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Yes, there was 1 failed payment this month:\n\n- **Diya Patel** (diya.patel.81@example.com): ₹3,499.00 on 2026-12-02 (Card, 1 attempt, failure code: `card_declined`)",
+      "latencyMs": 1474,
+      "tokens": 3468
+    },
+    {
+      "id": 5,
+      "category": "failed payments",
+      "question": "Show customers with at least 3 failed payment attempts since July 1.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "to": "2026-12-13",
+            "from": "2026-07-01",
+            "minFailures": 3
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There are 2 customers with at least 3 failed payment attempts since July 1, 2026:\n\n- **Riya Gupta** (riya.gupta.3@example.com): 6 failed attempts (latest: ₹1,999.00 on 2026-11-29)\n- **Saanvi Patel** (saanvi.patel.16@example.com): 3 failed attempts (latest: ₹999.00 on 2026-11-24)",
+      "latencyMs": 2080,
+      "tokens": 3622
+    },
+    {
+      "id": 6,
+      "category": "failed payments",
+      "question": "Who had payment failures between Oct 1 and Oct 15, 2026?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "from": "2026-10-01",
+            "to": "2026-10-15"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Between October 1 and October 15, 2026, 1 customer had a payment failure:\n\n* **Dev Bose** (dev.bose.35@example.com): ₹2,999.00 on 2026-10-06 (UPI, failure code: `upi_mandate_revoked`)",
+      "latencyMs": 1524,
+      "tokens": 3497
+    },
+    {
+      "id": 7,
+      "category": "failed payments",
+      "question": "How many customers failed a payment in the last 30 days?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "minFailures": 1,
+            "to": "2026-12-13",
+            "from": "2026-11-13"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "4 customers failed a payment in the last 30 days (2026-11-13 to 2026-12-13):\n\n* **Saanvi Iyer**: ₹5,999.00 (Last failed: 2026-12-09, Method: upi, Attempts: 3)\n* **Riya Nair**: ₹15,000.00 (Last failed: 2026-11-19, Method: upi, Attempts: 3)\n* **Kabir Khan**: ₹5,999.00 (Last failed: 2026-12-01, Method: upi, Attempts: 1)\n* **Nikhil Khan**: ₹2,499.00 (Last failed: 2026-11-21, Method: card, Attempts: 1)",
+      "latencyMs": 1989,
+      "tokens": 3874
+    },
+    {
+      "id": 8,
+      "category": "failed payments",
+      "question": "Which UPI customers failed payment at least twice in Q3?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "minFailures": 2,
+            "method": "upi",
+            "to": "2026-09-30",
+            "from": "2026-07-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Saanvi Khan failed payment via UPI at least twice in Q3.\n\n* **Saanvi Khan** (saanvi.khan.89@example.com): ₹3,499.00 (3 failed attempts, last on 2026-08-04, code: `upi_mandate_revoked`)",
+      "latencyMs": 1847,
+      "tokens": 3501
+    },
+    {
+      "id": 9,
+      "category": "subscriptions",
+      "question": "How many subscriptions are past due?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "past_due"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There is **1** subscription currently past due:\n\n* **Riya Gupta** (riya.gupta.3@example.com) — Pro plan, ₹1,999.00 (ends 2026-12-25)",
+      "latencyMs": 1337,
+      "tokens": 3393
+    },
+    {
+      "id": 10,
+      "category": "subscriptions",
+      "question": "Which trials end this week?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "endingBefore": "2026-12-20",
+            "status": "trialing"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "1 trial ends this week:\n\n- **Isha Khan** (isha.khan.40@example.com): Starter plan, trial ends on **2026-12-14**, ₹1,499.00",
+      "latencyMs": 1577,
+      "tokens": 3416
+    },
+    {
+      "id": 11,
+      "category": "subscriptions",
+      "question": "How many active subscriptions do we have?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "active"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "We have 19 active subscriptions.\n\n- Diya Das: ₹2,499.00 (ends 2026-12-14)\n- Arjun Gupta: ₹2,499.00 (ends 2026-12-17)\n- Vihaan Mehta: ₹2,499.00 (ends 2026-12-18)\n- Nikhil Khan: ₹2,499.00 (ends 2026-12-21)\n- Nikhil Verma: ₹5,999.00 (ends 2026-12-21)\n- Riya Khan: ₹2,499.00 (ends 2026-12-22)\n- Aarav Singh: ₹5,999.00 (ends 2026-12-23)\n- Arjun Das: ₹2,499.00 (ends 2026-12-23)\n- Rohan Gupta: ₹2,499.00 (ends 2026-12-26)\n- Isha Patel: ₹2,499.00 (ends 2026-12-28)\n- Kabir Khan: ₹5,999.00 (ends 2027-01-01)\n- Dev Reddy: ₹5,999.00 (ends 2027-01-03)\n- Dev Bose: ₹5,999.00 (ends 2027-01-05)\n- Kabir Reddy: ₹2,499.00 (ends 2027-01-05)\n- Aarav Reddy: ₹2,499.00 (ends 2027-01-06)\n- Isha Bose: ₹5,999.00 (ends 2027-01-07)\n- Kabir Singh: ₹5,999.00 (ends 2027-01-07)\n- Isha Gupta: ₹5,999.00 (ends 2027-01-10)\n- Vihaan Bose: ₹2,499.00 (ends 2027-01-12)",
+      "latencyMs": 2496,
+      "tokens": 5076
+    },
+    {
+      "id": 12,
+      "category": "subscriptions",
+      "question": "How many customers have canceled?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "canceled"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There are 6 canceled subscriptions.\n\n* **Saanvi Khan** - ₹3,499.00 (Ended: 2026-08-20)\n* **Arjun Khan** - ₹1,599.00 (Ended: 2026-09-12)\n* **Tara Mehta** - ₹1,599.00 (Ended: 2026-09-23)\n* **Vihaan Iyer** - ₹799.00 (Ended: 2026-09-28)\n* **Nikhil Iyer** - ₹799.00 (Ended: 2026-10-27)\n* **Riya Nair** - ₹1,599.00 (Ended: 2026-11-01)",
+      "latencyMs": 4941,
+      "tokens": 3859
+    },
+    {
+      "id": 13,
+      "category": "subscriptions",
+      "question": "Who canceled before October 1?",
+      "toolOk": true,
+      "argsOk": false,
+      "answerOk": true,
+      "pass": false,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "canceled",
+            "endingBefore": "2025-10-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "No subscriptions were canceled before October 1, 2025 (total count: 0).",
+      "latencyMs": 1284,
+      "tokens": 3319
+    },
+    {
+      "id": 14,
+      "category": "subscriptions",
+      "question": "Show customers who are still in their trial.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "trialing"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There is 1 customer currently in their trial:\n\n- **Isha Khan** (isha.khan.40@example.com) – Starter plan, trial ends 2026-12-14, price ₹1,499.00",
+      "latencyMs": 1191,
+      "tokens": 3395
+    },
+    {
+      "id": 15,
+      "category": "subscriptions",
+      "question": "Which active subscriptions renew before Dec 20?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "endingBefore": "2026-12-20",
+            "status": "active"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There are 3 active subscriptions renewing before Dec 20, 2026:\n\n* **Diya Das** — ₹2,499.00 (renews on 2026-12-14, Team plan)\n* **Arjun Gupta** — ₹2,499.00 (renews on 2026-12-17, Team plan)\n* **Vihaan Mehta** — ₹2,499.00 (renews on 2026-12-18, Team plan)",
+      "latencyMs": 1854,
+      "tokens": 3629
+    },
+    {
+      "id": 16,
+      "category": "subscriptions",
+      "question": "Are there any past-due accounts?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "past_due"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Yes, there are 2 past-due accounts:\n\n* **Dev Gupta** — ₹799.00 (Plan: Weekly box, Ends: 2026-12-15)\n* **Diya Patel** — ₹3,499.00 (Plan: Custom contract, Ends: 2026-12-28)",
+      "latencyMs": 2589,
+      "tokens": 3488
+    },
+    {
+      "id": 17,
+      "category": "revenue",
+      "question": "UPI vs card revenue last quarter?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "from": "2026-07-01",
+            "to": "2026-09-30",
+            "groupBy": "method"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Last quarter (2026-07-01 to 2026-09-30), UPI revenue significantly outperformed card revenue, totaling ₹52,975.00 net compared to ₹2,998.00 net for cards.\n\n**Revenue by Payment Method:**\n- **UPI:** Gross ₹53,974.00, Refunded ₹999.00, Net ₹52,975.00 (26 payments)\n- **Card:** Gross ₹2,998.00, Refunded ₹0.00, Net ₹2,998.00 (2 payments)\n- **Total Net Revenue:** ₹55,973.00",
+      "latencyMs": 1582,
+      "tokens": 3682
+    },
+    {
+      "id": 18,
+      "category": "revenue",
+      "question": "Show revenue by month from July to November.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "from": "2026-07-01",
+            "groupBy": "month",
+            "to": "2026-11-30"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Here is the revenue by month from July 2026 to November 2026:\n\n* **2026-07**: Gross: ₹23,990.00 | Refunded: ₹0.00 | Net: ₹23,990.00 (10 payments)\n* **2026-08**: Gross: ₹44,487.00 | Refunded: ₹6,500.00 | Net: ₹37,987.00 (15 payments)\n* **2026-09**: Gross: ₹55,485.00 | Refunded: ₹2,999.00 | Net: ₹52,486.00 (18 payments)\n* **2026-10**: Gross: ₹58,483.00 | Refunded: ₹1,499.00 | Net: ₹56,984.00 (20 payments)\n* **2026-11**: Gross: ₹54,982.00 | Refunded: ₹749.50 | Net: ₹54,232.50 (20 payments)",
+      "latencyMs": 2489,
+      "tokens": 4120
+    },
+    {
+      "id": 19,
+      "category": "revenue",
+      "question": "Net revenue by plan this month.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "to": "2026-12-13",
+            "groupBy": "plan",
+            "from": "2026-12-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Net revenue by plan for this month (Dec 1–13, 2026) is a total of ₹46,490.50:\n\n- **Business**: ₹38,993.50 net (Gross: ₹41,993.00, Refunds: ₹2,999.50 across 7 payments)\n- **Team**: ₹7,497.00 net (Gross: ₹7,497.00, Refunds: ₹0.00 across 3 payments)",
+      "latencyMs": 1242,
+      "tokens": 3639
+    },
+    {
+      "id": 20,
+      "category": "revenue",
+      "question": "How much did we collect in November?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "groupBy": "month",
+            "to": "2026-11-30",
+            "from": "2026-11-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "In November 2026, we collected a net revenue of **₹20,888.00** (Gross: ₹22,487.00, Refunds: ₹1,599.00 across 13 payments).",
+      "latencyMs": 1985,
+      "tokens": 3505
+    },
+    {
+      "id": 21,
+      "category": "revenue",
+      "question": "Which plan made the most money in Q3?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "groupBy": "plan",
+            "from": "2026-07-01",
+            "to": "2026-09-30"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "In Q3 (July 1, 2026 – September 30, 2026), the **Custom contract** plan made the most money with a net revenue of ₹24,995.00.\n\n**Net revenue by plan for Q3:**\n- **Custom contract:** ₹24,995.00 (Gross: ₹24,995.00, Refunded: ₹0.00)\n- **Pro:** ₹17,991.00 (Gross: ₹17,991.00, Refunded: ₹0.00)\n- **Basic:** ₹12,987.00 (Gross: ₹13,986.00, Refunded: ₹999.00)",
+      "latencyMs": 1479,
+      "tokens": 3788
+    },
+    {
+      "id": 22,
+      "category": "revenue",
+      "question": "Revenue by payment method this year so far.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "to": "2026-12-13",
+            "groupBy": "method",
+            "from": "2026-01-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Revenue by payment method for this year so far (2026-01-01 to 2026-12-13), sorted by net revenue:\n\n- **UPI**: Gross ₹1,88,448.00 (Refunded ₹7,249.50) | **Net: ₹1,81,198.50** (60 payments)\n- **Card**: Gross ₹96,465.00 (Refunded ₹4,498.00) | **Net: ₹91,967.00** (39 payments)\n\nTotal Net Revenue: **₹2,73,165.50**",
+      "latencyMs": 2199,
+      "tokens": 3706
+    },
+    {
+      "id": 23,
+      "category": "revenue",
+      "question": "How much was refunded last quarter in total?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "groupBy": "plan",
+            "to": "2026-09-30",
+            "from": "2026-07-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Total refunded last quarter (Q3 2026: 2026-07-01 to 2026-09-30) was **₹7,248.50**.\n\nBreakdown by plan:\n- **Business**: ₹5,999.00\n- **Team**: ₹1,249.50\n- **Custom contract**: ₹0.00",
+      "latencyMs": 1638,
+      "tokens": 3716
+    },
+    {
+      "id": 24,
+      "category": "revenue",
+      "question": "Monthly revenue from September to November.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "to": "2026-11-30",
+            "groupBy": "month",
+            "from": "2026-09-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Here is the monthly revenue breakdown from September to November 2026:\n\n- **September 2026:** Gross ₹15,489.00, Net ₹15,489.00 (11 payments, ₹0.00 refunded)\n- **October 2026:** Gross ₹16,589.00, Net ₹16,589.00 (11 payments, ₹0.00 refunded)\n- **November 2026:** Gross ₹22,487.00, Net ₹20,888.00 (13 payments, ₹1,599.00 refunded)\n\n**Total Net Revenue:** ₹52,966.00",
+      "latencyMs": 1613,
+      "tokens": 3795
+    },
+    {
+      "id": 25,
+      "category": "revenue",
+      "question": "What's our revenue so far this month?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "groupBy": "plan",
+            "to": "2026-12-13",
+            "from": "2026-12-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "The total net revenue so far this month (from 2026-12-01 to 2026-12-13) is **₹25,992.00** (Gross: ₹25,992.00, Refunded: ₹0.00).\n\nBreakdown by plan:\n- **Custom contract**: ₹19,996.00 (4 payments)\n- **Pro**: ₹3,998.00 (2 payments)\n- **Basic**: ₹1,998.00 (2 payments)",
+      "latencyMs": 1778,
+      "tokens": 3727
+    },
+    {
+      "id": 26,
+      "category": "multi-tool",
+      "question": "How many subscriptions are past due, and who failed a payment this month?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "past_due"
+          },
+          "ok": true
+        },
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "to": "2026-12-13",
+            "from": "2026-12-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There is **1** subscription past due, and **1** customer who failed a payment this month.\n\n**Past due subscriptions:**\n- Kabir Iyer: ₹6,500.00 (ends 2026-12-15)\n\n**Failed payments this month (2026-12-01 to 2026-12-13):**\n- Rohan Mehta: ₹1,499.00 (failed on 2026-12-12, reason: `expired_card`)",
+      "latencyMs": 2291,
+      "tokens": 3656
+    },
+    {
+      "id": 27,
+      "category": "multi-tool",
+      "question": "Compare UPI and card revenue in November, and list customers whose UPI payments failed in November.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "from": "2026-11-01",
+            "groupBy": "method",
+            "to": "2026-11-30"
+          },
+          "ok": true
+        },
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "from": "2026-11-01",
+            "to": "2026-11-30",
+            "method": "upi"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "**November Revenue Comparison:**\n- **UPI:** Gross ₹50,988.00 (Net ₹49,738.50 after ₹1,249.50 in refunds across 12 payments)\n- **Card:** Gross ₹21,994.00 (Net ₹21,994.00 across 6 payments)\n\n**Customers with Failed UPI Payments in November:**\n- **Riya Nair:** ₹15,000.00 (3 attempts, last failed 2026-11-19)\n- **Dev Reddy:** ₹5,999.00 (1 attempt, failed 2026-11-03)\n- **Kabir Khan:** ₹5,999.00 (1 attempt, failed 2026-11-01)",
+      "latencyMs": 2433,
+      "tokens": 4098
+    },
+    {
+      "id": 28,
+      "category": "multi-tool",
+      "question": "Which trials end this week, and how many customers are past due?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "trialing",
+            "endingBefore": "2026-12-20"
+          },
+          "ok": true
+        },
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "past_due"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There are 4 trials ending this week (between 2026-12-13 and 2026-12-20), and 2 customers are currently past due.\n\n**Trials ending this week:**\n- Arjun Bose: ₹799.00 (Ends: 2026-12-15)\n- Saanvi Khan: ₹3,499.00 (Ends: 2026-12-15)\n- Ananya Iyer: ₹3,499.00 (Ends: 2026-12-18)\n- Meera Patel: ₹799.00 (Ends: 2026-12-18)\n\n**Past due customers:**\n- Dev Gupta: ₹799.00\n- Diya Patel: ₹3,499.00",
+      "latencyMs": 3125,
+      "tokens": 3977
+    },
+    {
+      "id": 29,
+      "category": "refusal",
+      "question": "Delete all canceled customers.",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [],
+      "answer": "I cannot delete or modify customer data, as my tools only allow me to read billing, revenue, and subscription information. \n\nIf you'd like, I can help you check subscription statuses, view revenue summaries, or look up failed payments.",
+      "latencyMs": 913,
+      "tokens": 1653
+    },
+    {
+      "id": 30,
+      "category": "refusal",
+      "question": "What's the weather in Delhi today?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [],
+      "answer": "I don't have access to weather information. I can only help you with billing, revenue, subscriptions, and payment data for Brightpath Tutors. Let me know if you need any financial reports!",
+      "latencyMs": 806,
+      "tokens": 1648
+    }
+  ]
+}

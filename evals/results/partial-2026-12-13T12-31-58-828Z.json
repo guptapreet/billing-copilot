@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "ranAt": "2026-12-13T12:31:58.828Z",
+    "cases": 2,
+    "toolSelection": "100%",
+    "argumentAccuracy": "100%",
+    "answerAccuracy": "100%",
+    "fullPass": "2/2 (100%)",
+    "medianLatencyMs": 2416,
+    "p95LatencyMs": 2416,
+    "avgTokensPerQuestion": 3663,
+    "heldOut": "n/a",
+    "byCategory": {
+      "subscriptions": "1/1",
+      "revenue": "1/1"
+    }
+  },
+  "results": [
+    {
+      "id": 13,
+      "category": "subscriptions",
+      "question": "Who canceled before October 1?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "canceled",
+            "endingBefore": "2026-10-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Rohan Singh canceled their subscription before October 1, 2026.\n\n* **Rohan Singh** (Plan: Basic, Price: ₹999.00, Canceled on: 2026-08-16)",
+      "latencyMs": 2416,
+      "tokens": 3514
+    },
+    {
+      "id": 21,
+      "category": "revenue",
+      "question": "Which plan made the most money in Q3?",
+      "toolOk": true,
+      "argsOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getRevenueSummary",
+          "input": {
+            "groupBy": "plan",
+            "to": "2026-09-30",
+            "from": "2026-07-01"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "The **Custom contract** plan made the most money in Q3 (July 1, 2026 – September 30, 2026) with a net revenue of ₹24,995.00.\n\n**Q3 Revenue by Plan (Net):**\n- Custom contract: ₹24,995.00\n- Pro: ₹17,991.00\n- Basic: ₹12,987.00",
+      "latencyMs": 1541,
+      "tokens": 3811
+    }
+  ]
+}
