@@ -3,11 +3,20 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "db:reset": "tsx scripts/reset-db.ts",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "docs:index": "NODE_NO_WARNINGS=1 tsx scripts/index-docs.ts",
     "ask": "NODE_NO_WARNINGS=1 tsx scripts/ask.ts",
     "eval": "NODE_NO_WARNINGS=1 tsx evals/run.ts",
+    "eval:retrieval": "NODE_NO_WARNINGS=1 tsx evals/retrieval.ts",
     "dev": "NODE_NO_WARNINGS=1 tsx src/server.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/server.js",
+    "check:deploy": "tsx scripts/check-deploy.ts",
     "typecheck": "tsc --noEmit",
     "test": "NODE_NO_WARNINGS=1 tsx --test test/*.test.ts"
   },

@@ -2,9 +2,10 @@ import { z } from "zod";
 import { getFailedPayments } from "./getFailedPayments.js";
 import { getRevenueSummary } from "./getRevenueSummary.js";
 import { getSubscriptionsByStatus } from "./getSubscriptionsByStatus.js";
+import { searchBillingDocs } from "./searchBillingDocs.js";
 import { ToolInputError, type ToolContext } from "./common.js";
 
-export const tools = [getFailedPayments, getSubscriptionsByStatus, getRevenueSummary];
+export const tools = [getFailedPayments, getSubscriptionsByStatus, getRevenueSummary, searchBillingDocs];
 
 export type ToolResult = { ok: true; data: unknown } | { ok: false; error: string };
 

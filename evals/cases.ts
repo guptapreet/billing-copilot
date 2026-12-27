@@ -1,4 +1,4 @@
-// 30 eval questions. "Today" is the seed date, 2026-12-13, so:
+// The week 1 eval questions (regression set; policy questions are in docCases.ts). "Today" is the seed date, 2026-12-13, so:
 //   this month = 2026-12-01..2026-12-13, last month = 2026-11-01..2026-11-30, last quarter (Q3) = 2026-07-01..2026-09-30.
 // Expected *answers* are not typed in here: the grader runs the expected tool call itself and checks the
 // model's answer against that data, so the cases stay correct if the seed changes.

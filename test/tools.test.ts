@@ -1,8 +1,9 @@
-// Integration tests against the seeded Neon database (run `npm run db:reset` first).
+// Integration tests against the seeded Neon database (needs `db:reset` once and `db:migrate`).
 // Expected values are computed with separate, simple SQL, so a bug in a tool's query can't also hide in the test.
 import assert from "node:assert/strict";
 import { after, describe, test } from "node:test";
 import { pool } from "../src/db.js";
+import { store } from "../src/store.js";
 import { dayRange, formatINR } from "../src/tools/common.js";
 import { runTool } from "../src/tools/index.js";
 
@@ -86,6 +87,18 @@ describe("getRevenueSummary", () => {
     );
     assert.ok(totals[0] > 0);
     assert.deepEqual(new Set(totals).size, 1, `totals differ: ${totals}`);
+  });
+});
+
+describe("store", () => {
+  test("the daily cap holds when several calls arrive at once", async () => {
+    // Uses up one call of today's real counter, and leaves the row otherwise alone.
+    const { calls } = await one("SELECT coalesce(max(calls), 0) AS calls FROM model_usage WHERE day = (now() AT TIME ZONE 'America/Los_Angeles')::date", []);
+    const allowed = await Promise.all([1, 2, 3, 4].map(() => store.takeModelCall(calls + 1)));
+    assert.equal(allowed.filter(Boolean).length, 1);
+  });
+  test("a migrated and seeded database reports no table problems", async () => {
+    assert.deepEqual((await store.problems()).filter((p) => !p.includes("docs:index")), []); // CI has no key, so no doc index
   });
 });
 

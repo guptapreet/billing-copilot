@@ -1,8 +1,14 @@
 import { z } from "zod";
+import type { DocSearch } from "../docs/search.js";
+import type { CallOptions } from "../llm.js";
 
 /** Comes from the signed-in user's server session. Never from the model. */
 export interface ToolContext {
   tenantId: number;
+  /** Replaces the real docs search. Only evals set it, to plant a malicious doc without touching the real index. */
+  searchDocs?: DocSearch;
+  /** Time limit and call counting for tools that use the model (docs search embeds the query). */
+  call?: CallOptions;
 }
 
 /** A date like "2026-12-01". */

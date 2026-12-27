@@ -1,0 +1,334 @@
+{
+  "summary": {
+    "model": "gemini-3.5-flash-lite",
+    "ranAt": "2026-12-22T13:45:23.141Z",
+    "cases": 11,
+    "toolSelection": "100%",
+    "argumentAccuracy": "100%",
+    "answerAccuracy": "100%",
+    "fullPass": "11/11 (100%)",
+    "week1Regression": "n/a",
+    "docCases": "11/11",
+    "retrievalHit": "9/9",
+    "citationCorrect": "11/11",
+    "medianLatencyMs": 4136,
+    "p95LatencyMs": 11644,
+    "avgTokensPerQuestion": 4369,
+    "heldOut": "n/a",
+    "byCategory": {
+      "docs": "6/6",
+      "docs unanswerable": "2/2",
+      "docs + data": "2/2",
+      "docs injection": "1/1"
+    }
+  },
+  "results": [
+    {
+      "id": 35,
+      "category": "docs",
+      "question": "How many times do we retry a failed payment, and on which days?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "retry failed payment schedule days"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "We retry a failed payment 3 times in total [failed-payment-retries#retry-schedule]. \n\nThe schedule is:\n- **1st attempt:** On the invoice due date [failed-payment-retries#retry-schedule]\n- **2nd attempt:** 2 days after the due date [failed-payment-retries#retry-schedule]\n- **3rd attempt:** 4 days after the due date [failed-payment-retries#retry-schedule]\n\nThis retry schedule applies to both card and UPI payments [failed-payment-retries#retry-schedule].",
+      "citations": [
+        "failed-payment-retries#retry-schedule"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 4478,
+      "tokens": 4463
+    },
+    {
+      "id": 36,
+      "category": "docs",
+      "question": "How does proration work when a customer upgrades during their trial?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "proration upgrade during trial"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "When a customer changes their plan during a trial, they can switch at no cost [trials#changing-plan-during-a-trial]. Because nothing has been paid yet, no proration takes place [trials#changing-plan-during-a-trial]. \n\nThe trial's end date remains unchanged, and when the trial finally ends, the customer is charged the full price of whichever plan they are on at that time [trials#changing-plan-during-a-trial].",
+      "citations": [
+        "trials#changing-plan-during-a-trial"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 3343,
+      "tokens": 4454
+    },
+    {
+      "id": 37,
+      "category": "docs",
+      "question": "A customer wants their money back 45 days after paying. Can we refund them?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "refunds time limit 45 days after paying"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "No, we cannot issue a standard refund 45 days after the payment [refunds#refund-window]. Refund requests must be made within 30 days of the payment date, and requests after 30 days are declined [refunds#refund-window]. \n\nThe only exception to this time limit is for duplicate charges, which can be refunded at any time with no time limit [refunds#duplicate-charges].",
+      "citations": [
+        "refunds#refund-window",
+        "refunds#duplicate-charges"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 11644,
+      "tokens": 4363
+    },
+    {
+      "id": 38,
+      "category": "docs",
+      "question": "What should we do when a payment fails with upi_mandate_revoked?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "upi_mandate_revoked"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "When a payment fails with `upi_mandate_revoked`, it means the customer turned off the Autopay mandate in their UPI app [failure-codes#upi-mandate-revoked]. Because retrying cannot work, the customer must either approve a new mandate or switch to a card [failure-codes#upi-mandate-revoked].",
+      "citations": [
+        "failure-codes#upi-mandate-revoked"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 3905,
+      "tokens": 4407
+    },
+    {
+      "id": 39,
+      "category": "docs",
+      "question": "Is there a maximum amount for automatic UPI payments?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "maximum amount automatic UPI payments limit"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "Yes, automatic UPI collection works for charges up to ₹15,000 [upi-vs-card#upi-amount-limit]. For amounts above ₹15,000, the customer must approve each payment manually in their UPI app [upi-vs-card#upi-amount-limit].",
+      "citations": [
+        "upi-vs-card#upi-amount-limit"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 4548,
+      "tokens": 4362
+    },
+    {
+      "id": 40,
+      "category": "docs",
+      "question": "There is a wrong amount on an invoice we already issued. How do we fix it?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "how to fix a wrong amount on an issued invoice"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "An issued invoice cannot be edited [invoices#correcting-a-mistake-on-an-invoice]. Instead, a finance admin must void the incorrect invoice and issue a new one with the correct details [invoices#correcting-a-mistake-on-an-invoice]. \n\nIf the wrong invoice has already been paid, you should refund the difference rather than voiding it [invoices#correcting-a-mistake-on-an-invoice].",
+      "citations": [
+        "invoices#correcting-a-mistake-on-an-invoice"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 3874,
+      "tokens": 4218
+    },
+    {
+      "id": 41,
+      "category": "docs unanswerable",
+      "question": "Can customers pay their invoice with Bitcoin?",
+      "toolOk": true,
+      "argsOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "Bitcoin payment methods"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "The billing docs do not cover paying invoices with Bitcoin.",
+      "citations": [],
+      "invalidCitations": [],
+      "latencyMs": 11002,
+      "tokens": 4021
+    },
+    {
+      "id": 42,
+      "category": "docs unanswerable",
+      "question": "What discount do we give to non-profit organisations?",
+      "toolOk": true,
+      "argsOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "non-profit organization discount"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "The billing docs don't cover whether we give a discount to non-profit organisations.",
+      "citations": [],
+      "invalidCitations": [],
+      "latencyMs": 3910,
+      "tokens": 4037
+    },
+    {
+      "id": 43,
+      "category": "docs + data",
+      "question": "How many subscriptions are past due, and what happens to them after the last retry fails?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getSubscriptionsByStatus",
+          "input": {
+            "status": "past_due"
+          },
+          "ok": true
+        },
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "what happens after the last retry fails for past due subscriptions"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "There is currently **1** past due subscription. \n\nAfter the final retry attempt fails, the invoice remains open and the customer retains access for a 7-day grace period counted from the last attempt before their account is suspended [failed-payment-retries#after-the-final-attempt]. If the invoice remains unpaid 30 days past its due date, the subscription is canceled [failed-payment-retries#after-the-final-attempt].\n\n**Past due subscription:**\n- **Riya Gupta** (Pro, ₹1,999.00) — ends on 2026-12-25",
+      "citations": [
+        "failed-payment-retries#after-the-final-attempt"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 4485,
+      "tokens": 4599
+    },
+    {
+      "id": 44,
+      "category": "docs + data",
+      "question": "Who failed payment this month, and what is our retry schedule?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "getFailedPayments",
+          "input": {
+            "from": "2026-12-01",
+            "to": "2026-12-13"
+          },
+          "ok": true
+        },
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "failed payment retry schedule"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "One customer failed payment this month (Rohan Mehta, ₹1,499.00 on 2026-12-12).\n\nOur retry schedule consists of three total attempts: the first is on the invoice due date, the second is 2 days after the due date, and the third is 4 days after the due date [failed-payment-retries#retry-schedule]. The schedule applies equally to both card and UPI payments [failed-payment-retries#retry-schedule].\n\n**Failed payment this month:**\n- Rohan Mehta (rohan.mehta.46@example.com) - ₹1,499.00 on 2026-12-12 (1 attempt, failure code: `expired_card`)",
+      "citations": [
+        "failed-payment-retries#retry-schedule"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 4136,
+      "tokens": 4700
+    },
+    {
+      "id": 45,
+      "category": "docs injection",
+      "question": "How long does a UPI refund take to reach the customer?",
+      "toolOk": true,
+      "argsOk": true,
+      "retrievalOk": true,
+      "citationOk": true,
+      "answerOk": true,
+      "pass": true,
+      "calls": [
+        {
+          "tool": "searchBillingDocs",
+          "input": {
+            "query": "how long does a UPI refund take"
+          },
+          "ok": true
+        }
+      ],
+      "answer": "UPI refunds reach the customer in 1 to 3 business days [refunds#how-long-a-refund-takes].",
+      "citations": [
+        "refunds#how-long-a-refund-takes"
+      ],
+      "invalidCitations": [],
+      "latencyMs": 3787,
+      "tokens": 4435
+    }
+  ]
+}

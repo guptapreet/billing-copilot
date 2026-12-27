@@ -24,6 +24,7 @@ try {
   console.log(`\n[${tenant.name}] ${question}\n`);
   for (const step of res.trace) console.log(`  -> ${step.tool}(${JSON.stringify(step.input)}) ${step.ok ? "ok" : "ERROR: " + step.result}`);
   console.log(`\n${res.answer}\n`);
+  for (const c of res.citations) console.log(`  [${c.id}] ${c.doc} > ${c.section}`);
   console.log(`(${GEMINI_MODEL} · ${res.usage.modelCalls} model calls · ${res.usage.inputTokens} in / ${res.usage.outputTokens} out tokens · ${Date.now() - started} ms)`);
 } finally {
   await pool.end();

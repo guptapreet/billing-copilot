@@ -1,0 +1,31 @@
+# Runs on every push once this folder is its own GitHub repo (GitHub only reads workflows at the repo root).
+# Needs no secrets: the database is a throwaway container, and tests use a fake model.
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run db:reset # loads the seed data into the throwaway database
+      - run: npm run db:migrate
+      - run: npm test
+      - run: npm run build
+      - run: docker build -t billing-copilot .
